@@ -1521,7 +1521,7 @@ html.from-queue body.home-mode .friendship{margin:0 0 2px!important}
  #requestDialog .hint{margin:4px 0!important;font-size:12px!important}
  #requestDialog .send,#requestDialog .cancel{min-height:36px!important;font-size:16px!important;padding:6px 10px!important;margin:5px auto!important}
 }
-</style><script>if(new URLSearchParams(location.search).get("origem")==="fila")document.documentElement.classList.add("from-queue");</script><style>
+</style><script>(function(){try{const fromOrganizer=new URLSearchParams(location.search).get("origem")==="fila"&&document.referrer&&new URL(document.referrer).origin==="https://fila-karaoke-fatorelli.edson-fatorelli.chatgpt.site";if(fromOrganizer)document.documentElement.classList.add("from-queue");}catch{}})();</script><style>
 .voice-search-row{display:flex;align-items:stretch;gap:8px}.voice-search-row #q{flex:1;min-width:0;width:auto}.voice-search-row #voiceSearch{flex:0 0 auto;min-height:48px;padding:10px 14px;border:2px solid #c69427;border-radius:12px;background:#731e2e;color:#fff;font-size:16px;font-weight:700;cursor:pointer}.voice-search-row #voiceSearch[aria-pressed="true"]{background:#a93440}.voice-search-row #voiceSearch:focus-visible{outline:3px solid white;outline-offset:2px}#voiceStatus:not(:empty){padding:7px 2px;color:#fff1ce;font-size:14px;line-height:1.35}@media(max-width:360px){.voice-search-row #voiceSearch{padding:8px;font-size:14px}}
 </style><style>
 body.home-mode #categoryFilters #voiceHome{background:#157a42!important;background-image:none!important;color:#fff!important;border:2px solid #a5e9b9!important;box-shadow:0 3px 0 #084725,0 5px 10px #0008!important;font-weight:800!important}
