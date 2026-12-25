@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#101014">
 <meta name="robots" content="noindex,nofollow">
 <title>Fila de Músicas — Alertas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&amp;display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
@@ -38,11 +39,16 @@ a.btn{display:flex}
 .error{font-size:14px;color:#ffb5b5;overflow-wrap:anywhere;line-height:1.5}
 .note{font-size:13px;line-height:1.55;color:#aeb0ba}
 @media(max-width:420px){.actions{grid-template-columns:1fr}.actions .wide{grid-column:auto}}
+/* Identidade visual compartilhada pelo karaokê. */
+.karaoke-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;text-align:center;background:radial-gradient(ellipse at 50% 0%,#4B3516 0%,#211A12 51%,#151515 100%);border:2px solid #F0CC76;border-radius:12px;padding:7px 8px;box-shadow:inset 0 1px 0 #FFE0A04A,0 2px 6px #0004;margin:0 0 12px}
+.karaoke-brand strong{display:block;font-family:'Cinzel',Georgia,'Times New Roman',serif;font-size:clamp(28px,9.6vw,45px);color:#FFD36E;font-weight:800;line-height:1.04;letter-spacing:.012em;text-shadow:0 2px 1px #181008,0 0 9px #EFC26935}
+.karaoke-brand span{display:block;font-size:clamp(16px,4.8vw,21px);color:#F4CC72;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1.15;margin-top:4px}
+@media(max-height:500px) and (orientation:landscape){.karaoke-brand{padding:4px 6px}.karaoke-brand strong{font-size:30px}.karaoke-brand span{font-size:15px;margin-top:2px}}
 </style>
 </head>
 <body>
 <main>
-<div class="brand">🎤 FATO'S HOUSE • KARAOKÊ</div>
+<header class="karaoke-brand" aria-label="Fato’s House — Karaokê da Família"><strong>Fato’s House</strong><span>Karaokê da Família</span></header>
 <h1>Fila de músicas</h1>
 <p class="sub">Monitor de novos pedidos com som, vibração e aviso na tela.</p>
 <section class="panel">
