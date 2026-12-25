@@ -2336,14 +2336,26 @@ html body:not(.home-mode) #catalogView #songResults .card button.sing{
     white-space:normal!important;overflow-wrap:normal!important;
   }
 }
+
+/* Limpar pesquisa sem sair do estilo musical atual. */
+html body:not(.home-mode) #catalogView .voice-search-row{gap:6px!important}
+html body:not(.home-mode) #catalogView #clearSearch{
+  flex:0 0 auto;min-height:44px;padding:6px 10px;min-width:72px;
+  border:2px solid #C59B43;border-radius:12px;
+  background:linear-gradient(155deg,#FFE7AB,#DDB65C);color:#2D1C09;
+  font-size:16px;font-weight:800;line-height:1.2;white-space:nowrap;
+}
+html body:not(.home-mode) #catalogView #clearSearch[hidden]{display:none!important}
+html body:not(.home-mode) #catalogView #clearSearch:focus-visible{outline:3px solid #650606;outline-offset:2px}
+#catalogView #q::-webkit-search-cancel-button{display:none}
 </style>
 </head><body><main class="wrap"><section id="categoryHome" aria-label="Escolha a categoria de músicas"><div class="home-intro"><h1>Fato’s House</h1><p class="friendship">Karaokê da Família</p></div><button type="button" id="openHelp" aria-haspopup="dialog" aria-controls="helpDialog">❔ Como usar o karaokê</button><a class="queue-return" href="https://fila-karaoke-fatorelli.edson-fatorelli.chatgpt.site">← Voltar à fila de pedidos</a><p class="choose-category">ESCOLHA O QUE DESEJA CANTAR</p><div id="categoryFilters" class="category-filters" role="group" aria-label="Filtrar músicas por categoria"><button class="category-button" id="voiceHome" type="button" aria-label="Escolher o que deseja cantar por voz">🎤 Escolher por voz</button><button class="category-button" type="button" data-category="all" aria-pressed="false" aria-controls="list">Todas as músicas</button><button class="category-button" type="button" data-category="national" aria-pressed="false" aria-controls="list">Brasileiras</button><button class="category-button" type="button" data-category="english" aria-pressed="false" aria-controls="list">Inglês</button><button class="category-button" type="button" data-category="gospel" aria-pressed="false" aria-controls="list">Gospel</button><button class="category-button" type="button" data-category="japanese" aria-pressed="false" aria-controls="list">Japonês</button></div></section><section id="catalogView" hidden><div class="search"><header class="catalog-brand-header" aria-label="Fato’s House — Karaokê da Família"><strong>Fato’s House</strong><span>Karaokê da Família</span></header><div class="catalog-navigation"><button id="backCategories" class="back-categories" type="button" aria-label="Voltar às categorias">← Voltar</button><button type="button" id="voiceSearch" aria-label="Aperte para falar o nome da música ou do cantor" aria-pressed="false"><span>🎙️ Aperte
-para falar</span></button><h1 id="categoryTitle" tabindex="-1"></h1></div><label class="search-label" for="q">🔎 Digite a música ou o nome do cantor</label><div class="voice-search-row"><input id="q" placeholder="Digite a música, cantor ou código" aria-label="Pesquisar música, cantor ou código" autocomplete="off"></div><div id="voiceStatus" role="status" aria-live="polite"></div><div class="meta" id="meta" aria-live="polite"></div></div><div id="songResults"><div id="list"></div><button id="loadMore" class="sing" type="button" aria-controls="list" hidden>Carregar mais músicas</button></div><div class="footer">11.999 músicas disponíveis</div></section></main><dialog id="helpDialog" aria-labelledby="helpTitle">
+para falar</span></button><h1 id="categoryTitle" tabindex="-1"></h1></div><label class="search-label" for="q">🔎 Digite a música ou o nome do cantor</label><div class="voice-search-row"><input id="q" type="search" placeholder="Digite a música, cantor ou código" aria-label="Pesquisar música, cantor ou código" autocomplete="off"><button type="button" id="clearSearch" aria-label="Limpar pesquisa e mostrar todas as músicas do estilo atual" hidden>Limpar</button></div><div id="voiceStatus" role="status" aria-live="polite"></div><div class="meta" id="meta" aria-live="polite"></div></div><div id="songResults"><div id="list"></div><button id="loadMore" class="sing" type="button" aria-controls="list" hidden>Carregar mais músicas</button></div><div class="footer">11.999 músicas disponíveis</div></section></main><dialog id="helpDialog" aria-labelledby="helpTitle">
   <header class="help-brand" aria-label="Fato’s House — Karaokê da Família"><strong>Fato’s House</strong><span>Karaokê da Família</span></header>
   <h2 id="helpTitle" tabindex="-1">🎤 Como usar o karaokê</h2>
   <ol class="help-steps">
     <li><strong>Escolha o estilo musical</strong><p>Brasileiras, Inglês, Gospel, Japonês ou Todas as músicas.</p></li>
-    <li><strong>Encontre sua música</strong><p>Digite o nome da música, do cantor ou o código. Se preferir, aperte o botão verde <b>Aperte para falar</b> e diga o nome da música ou do cantor.</p></li>
+    <li><strong>Encontre sua música</strong><p>Digite o nome da música, do cantor ou o código. Se preferir, aperte o botão verde <b>Aperte para falar</b> e diga o nome da música ou do cantor. Para voltar a todas as músicas desse estilo, aperte <b>Limpar</b> ao lado da pesquisa.</p></li>
     <li><strong>Escolha a música</strong><p>Ao encontrar a música desejada, aperte o botão vermelho <b>Quero cantar</b>.</p></li>
     <li><strong>Informe quem vai cantar</strong><p>Digite o nome da pessoa ou aperte o botão vermelho <b>Aperte e fale o nome de quem vai cantar</b> e diga o nome.</p></li>
     <li><strong>Envie seu pedido</strong><p>Se desejar, informe a mesa e uma dedicatória. Depois, aperte o botão verde <b>Enviar para a fila</b>.</p></li>
@@ -2364,6 +2376,7 @@ const categoryLabels={all:'Todas as músicas',national:'Brasileiras',english:'In
 function updateCategoryView(){
  const key=window.location.hash.replace('#categoria=',''),selected=Object.prototype.hasOwnProperty.call(categoryLabels,key);
  categoryHome.hidden=selected;catalogView.hidden=!selected;document.body.classList.toggle('home-mode',!selected);
+ document.dispatchEvent(new Event('karaoke-reset-search'));document.getElementById('voiceStatus').textContent='';
  if(selected){activeCategory=key;q.value='';visibleCount=pageSize;categoryTitle.textContent=categoryLabels[key];render();document.getElementById('songResults').scrollTop=0;categoryTitle.focus({preventScroll:true});}
  else{categoryFilters.scrollTop=0;if(document.activeElement instanceof HTMLElement&&document.activeElement!==document.body)document.activeElement.blur();}
  window.scrollTo({top:0,behavior:'instant'});
@@ -2412,7 +2425,16 @@ requestForm.addEventListener('submit',async function(event){
 });
 
 singerName.addEventListener('input',function(){singerName.setCustomValidity('')});
-q.addEventListener('input',function(){visibleCount=pageSize;render();document.getElementById('songResults').scrollTop=0});
+const clearSearch=document.getElementById('clearSearch'),catalogVoiceStatus=document.getElementById('voiceStatus');
+function syncClearSearch(){clearSearch.hidden=!q.value.trim()&&!catalogVoiceStatus.textContent.trim()}
+q.addEventListener('input',function(){catalogVoiceStatus.textContent='';visibleCount=pageSize;render();document.getElementById('songResults').scrollTop=0;syncClearSearch()});
+clearSearch.addEventListener('click',function(){
+ document.dispatchEvent(new Event('karaoke-reset-search'));
+ q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));categoryTitle.focus({preventScroll:true});
+});
+new MutationObserver(syncClearSearch).observe(catalogVoiceStatus,{childList:true,characterData:true,subtree:true});
+window.addEventListener('hashchange',syncClearSearch);
+syncClearSearch();
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function resetHomeScroll(){
  if(!document.body.classList.contains('home-mode'))return;
@@ -2424,6 +2446,7 @@ window.addEventListener('pageshow',resetHomeScroll);
 window.addEventListener('load',resetHomeScroll);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(resetHomeScroll);
 updateCategoryView();
+syncClearSearch();
 resetHomeScroll();
 function fitHomeScreen(){
  if(!document.body.classList.contains('home-mode'))return;
@@ -2440,15 +2463,20 @@ fitHomeScreen();
 const button=document.getElementById('voiceSearch'), field=document.getElementById('q'), status=document.getElementById('voiceStatus');
 const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!Speech){status.textContent='Para usar voz neste aparelho, toque em Aperte para falar e use o microfone do teclado.';button.addEventListener('click',function(){status.textContent='Toque no microfone do teclado e diga o nome da música ou do cantor.';field.focus();});return;}
-let recognition=null, listening=false, hadResult=false, hadError=false;
+let recognition=null, listening=false, hadResult=false, hadError=false, cancelled=false;
+document.addEventListener('karaoke-reset-search',function(){
+ cancelled=true;hadError=true;
+ if(recognition){try{recognition.abort()}catch(e){}}
+ listening=false;button.setAttribute('aria-pressed','false');button.querySelector('span').textContent='🎙️ Aperte\npara falar';button.setAttribute('aria-label','Aperte para falar o nome da música ou do cantor');status.textContent='';
+});
 button.addEventListener('click',function(){
  if(listening){recognition.stop();return;}
  try{
-  recognition=new Speech();recognition.lang='pt-BR';recognition.continuous=false;recognition.interimResults=false;recognition.maxAlternatives=1;hadResult=false;hadError=false;
-  recognition.onstart=function(){listening=true;button.setAttribute('aria-pressed','true');button.querySelector('span').textContent='🎙️ Parar';button.setAttribute('aria-label','Parar busca por voz');status.textContent='Ouvindo… diga o nome da música ou do cantor.';};
-  recognition.onresult=function(event){const phrase=event.results[0][0].transcript.trim();if(!phrase)return;hadResult=true;field.value=phrase;field.dispatchEvent(new Event('input',{bubbles:true}));status.textContent='Você disse: '+phrase+'. Confira os resultados abaixo.';};
-  recognition.onerror=function(event){hadError=true;const msgs={'not-allowed':'Permita o uso do microfone no navegador para pesquisar por voz.','service-not-allowed':'O reconhecimento de voz não está disponível neste navegador.','no-speech':'Não ouvi nada. Toque em Aperte para falar e tente novamente.','audio-capture':'Não foi possível acessar o microfone.','network':'Não foi possível conectar ao serviço de voz. Verifique a internet.'};status.textContent=msgs[event.error]||'Não foi possível reconhecer sua voz. Tente novamente ou digite a busca.';};
-  recognition.onend=function(){listening=false;button.setAttribute('aria-pressed','false');button.querySelector('span').textContent='🎙️ Aperte\npara falar';button.setAttribute('aria-label','Aperte para falar o nome da música ou do cantor');if(!hadResult&&!hadError)status.textContent='Toque em Aperte para falar e diga o nome da música ou do cantor.';};
+  recognition=new Speech();recognition.lang='pt-BR';recognition.continuous=false;recognition.interimResults=false;recognition.maxAlternatives=1;hadResult=false;hadError=false;cancelled=false;
+  recognition.onstart=function(){if(cancelled)return;listening=true;button.setAttribute('aria-pressed','true');button.querySelector('span').textContent='🎙️ Parar';button.setAttribute('aria-label','Parar busca por voz');status.textContent='Ouvindo… diga o nome da música ou do cantor.';};
+  recognition.onresult=function(event){if(cancelled)return;const phrase=event.results[0][0].transcript.trim();if(!phrase)return;hadResult=true;field.value=phrase;field.dispatchEvent(new Event('input',{bubbles:true}));};
+  recognition.onerror=function(event){if(cancelled)return;hadError=true;const msgs={'not-allowed':'Permita o uso do microfone no navegador para pesquisar por voz.','service-not-allowed':'O reconhecimento de voz não está disponível neste navegador.','no-speech':'Não ouvi nada. Toque em Aperte para falar e tente novamente.','audio-capture':'Não foi possível acessar o microfone.','network':'Não foi possível conectar ao serviço de voz. Verifique a internet.'};status.textContent=msgs[event.error]||'Não foi possível reconhecer sua voz. Tente novamente ou digite a busca.';};
+  recognition.onend=function(){listening=false;button.setAttribute('aria-pressed','false');button.querySelector('span').textContent='🎙️ Aperte\npara falar';button.setAttribute('aria-label','Aperte para falar o nome da música ou do cantor');if(!cancelled&&!hadResult&&!hadError)status.textContent='Toque em Aperte para falar e diga o nome da música ou do cantor.';};
   recognition.start();
  }catch(e){listening=false;button.setAttribute('aria-pressed','false');button.querySelector('span').textContent='🎙️ Aperte\npara falar';button.setAttribute('aria-label','Aperte para falar o nome da música ou do cantor');status.textContent='Não foi possível iniciar o microfone. Tente novamente ou digite a busca.';}
 });
