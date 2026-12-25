@@ -2301,6 +2301,41 @@ html body:not(.home-mode) #catalogView #songResults .card button.sing{
   font-weight:900!important;line-height:1.15!important;
   min-height:42px!important;
 }
+
+/* Catálogo no celular: código e botão lado a lado, mantendo títulos e letras grandes. */
+#catalogView #songResults .song-meta,#catalogView #songResults .song-actions{display:contents}
+@media(max-width:699px) and (orientation:portrait){
+  html body:not(.home-mode) #catalogView #songResults .card{
+    display:block!important;
+    padding:8px 10px 9px!important;
+    margin:5px 0!important;
+  }
+  html body:not(.home-mode) #catalogView #songResults .card .song-meta{
+    display:flex!important;align-items:baseline;justify-content:space-between;gap:8px;
+    min-width:0;margin-top:3px;
+  }
+  html body:not(.home-mode) #catalogView #songResults .card .artist{
+    margin:0!important;min-width:0;overflow-wrap:anywhere;
+  }
+  html body:not(.home-mode) #catalogView #songResults .card .lang{margin:0!important;float:none!important;flex-shrink:0}
+  html body:not(.home-mode) #catalogView #songResults .card .song-actions{
+    display:grid!important;grid-template-columns:max-content minmax(0,1fr);gap:8px;
+    align-items:center;margin-top:7px;
+  }
+  html body:not(.home-mode) #catalogView #songResults .card .code{
+    display:flex!important;flex-direction:column;justify-content:center;align-items:center;
+    min-width:72px;min-height:44px;gap:1px!important;
+    margin:0!important;padding:4px 8px!important;line-height:1.05!important;
+  }
+  html body:not(.home-mode) #catalogView #songResults .card .song-code-number{
+    font-size:20px!important;line-height:1.12!important;white-space:nowrap;
+  }
+  html body:not(.home-mode) #catalogView #songResults .card button.sing{
+    width:100%!important;min-width:0!important;min-height:44px!important;
+    margin:0!important;padding:6px 5px!important;
+    white-space:normal!important;overflow-wrap:normal!important;
+  }
+}
 </style>
 </head><body><main class="wrap"><section id="categoryHome" aria-label="Escolha a categoria de músicas"><div class="home-intro"><h1>Fato’s House</h1><p class="friendship">Karaokê da Família</p></div><button type="button" id="openHelp" aria-haspopup="dialog" aria-controls="helpDialog">❔ Como usar o karaokê</button><a class="queue-return" href="https://fila-karaoke-fatorelli.edson-fatorelli.chatgpt.site">← Voltar à fila de pedidos</a><p class="choose-category">ESCOLHA O QUE DESEJA CANTAR</p><div id="categoryFilters" class="category-filters" role="group" aria-label="Filtrar músicas por categoria"><button class="category-button" id="voiceHome" type="button" aria-label="Escolher o que deseja cantar por voz">🎤 Escolher por voz</button><button class="category-button" type="button" data-category="all" aria-pressed="false" aria-controls="list">Todas as músicas</button><button class="category-button" type="button" data-category="national" aria-pressed="false" aria-controls="list">Brasileiras</button><button class="category-button" type="button" data-category="english" aria-pressed="false" aria-controls="list">Inglês</button><button class="category-button" type="button" data-category="gospel" aria-pressed="false" aria-controls="list">Gospel</button><button class="category-button" type="button" data-category="japanese" aria-pressed="false" aria-controls="list">Japonês</button></div></section><section id="catalogView" hidden><div class="search"><header class="catalog-brand-header" aria-label="Fato’s House — Karaokê da Família"><strong>Fato’s House</strong><span>Karaokê da Família</span></header><div class="catalog-navigation"><button id="backCategories" class="back-categories" type="button" aria-label="Voltar às categorias">← Voltar</button><button type="button" id="voiceSearch" aria-label="Aperte para falar o nome da música ou do cantor" aria-pressed="false"><span>🎙️ Aperte
 para falar</span></button><h1 id="categoryTitle" tabindex="-1"></h1></div><label class="search-label" for="q">🔎 Digite a música ou o nome do cantor</label><div class="voice-search-row"><input id="q" placeholder="Digite a música, cantor ou código" aria-label="Pesquisar música, cantor ou código" autocomplete="off"></div><div id="voiceStatus" role="status" aria-live="polite"></div><div class="meta" id="meta" aria-live="polite"></div></div><div id="songResults"><div id="list"></div><button id="loadMore" class="sing" type="button" aria-controls="list" hidden>Carregar mais músicas</button></div><div class="footer">11.999 músicas disponíveis</div></section></main><dialog id="helpDialog" aria-labelledby="helpTitle">
@@ -2344,7 +2379,7 @@ function render(append=false){
  const shown=Math.min(visibleCount,matches.length);
  const r=matches.slice(append?Math.max(0,visibleCount-pageSize):0,shown);
  meta.textContent=t?`Mostrando ${shown.toLocaleString('pt-BR')} de ${matches.length.toLocaleString('pt-BR')} resultado(s)`:`Mostrando ${shown.toLocaleString('pt-BR')} de ${matches.length.toLocaleString('pt-BR')} músicas`;
- const html=r.map(x=>`<div class="card"><div class="title">${esc(x[2])}</div><div class="artist">${esc(x[0])}</div><span class="code">Código <strong class="song-code-number">${esc(x[1])}</strong></span>${['national','english','japanese'].includes(activeCategory)?'':`<span class="lang">${esc(x[3])}</span>`}<button class="sing" type="button" data-song-index="${songIndexes.get(x)}" aria-label="Quero cantar ${esc(x[2])}">🎤 Quero cantar</button></div>`).join('');
+ const html=r.map(x=>`<div class="card"><div class="title">${esc(x[2])}</div><div class="song-meta"><div class="artist">${esc(x[0])}</div>${['national','english','japanese'].includes(activeCategory)?'':`<span class="lang">${esc(x[3])}</span>`}</div><div class="song-actions"><span class="code">Código <strong class="song-code-number">${esc(x[1])}</strong></span><button class="sing" type="button" data-song-index="${songIndexes.get(x)}" aria-label="Quero cantar ${esc(x[2])}">🎤 Quero cantar</button></div></div>`).join('');
  if(append)list.insertAdjacentHTML('beforeend',html);
  else list.innerHTML=html||'<div class="empty">Nenhuma música encontrada.</div>';
  loadMore.hidden=shown>=matches.length;
