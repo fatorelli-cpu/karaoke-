@@ -2455,6 +2455,36 @@ html body:not(.home-mode) #catalogView #clearSearch:focus-visible{outline:3px so
   #requestDialog .request-brand span{margin-top:2px!important}
   #requestDialog .optional-fields>div{gap:3px!important}
 }
+</style><style>
+/* Campos de preenchimento com destaque: nome obrigatório acima dos opcionais. */
+#requestDialog label[for="singerName"]{
+  font-weight:900!important;color:#651A20!important;
+}
+#requestDialog label[for="singerName"] .required-label{color:#A51C29!important}
+#requestDialog input#singerName{
+  background:#FFF0B3!important;color:#211B10!important;
+  border:3px solid #B57B0D!important;
+  box-shadow:0 0 0 2px #F1C64E60,inset 0 1px 3px #8C5B0C12!important;
+  font-weight:700!important;
+}
+#requestDialog .optional-fields label{font-weight:800!important;color:#4C3513!important}
+#requestDialog .optional-fields input,
+#requestDialog .optional-fields textarea{
+  background:#FFFAE8!important;color:#211B10!important;
+  border:2px solid #B89138!important;
+  box-shadow:inset 0 1px 2px #8C5B0C14!important;
+}
+#requestDialog input#singerName::placeholder,
+#requestDialog .optional-fields input::placeholder,
+#requestDialog .optional-fields textarea::placeholder{
+  color:#55442C!important;opacity:1!important;font-weight:500!important;
+}
+#requestDialog input#singerName:focus,
+#requestDialog .optional-fields input:focus,
+#requestDialog .optional-fields textarea:focus{
+  background:#FFFFFF!important;border-color:#80500B!important;
+  outline:2px solid #AA7414!important;outline-offset:1px!important;
+}
 </style></head><body><main class="wrap"><section id="categoryHome" aria-label="Escolha a categoria de músicas"><div class="home-intro"><h1>Fato’s House</h1><p class="friendship">Karaokê da Família</p></div><button type="button" id="openHelp" aria-haspopup="dialog" aria-controls="helpDialog">❔ Como usar o karaokê</button><a class="queue-return" href="https://fila-karaoke-fatorelli.edson-fatorelli.chatgpt.site">← Voltar à fila de pedidos</a><p class="choose-category">ESCOLHA O QUE DESEJA CANTAR</p><div id="categoryFilters" class="category-filters" role="group" aria-label="Filtrar músicas por categoria"><button class="category-button" id="voiceHome" type="button" aria-label="Escolher o que deseja cantar por voz">🎤 Escolher por voz</button><button class="category-button" type="button" data-category="all" aria-pressed="false" aria-controls="list">Todas as músicas</button><button class="category-button" type="button" data-category="national" aria-pressed="false" aria-controls="list">Brasileiras</button><button class="category-button" type="button" data-category="english" aria-pressed="false" aria-controls="list">Inglês</button><button class="category-button" type="button" data-category="gospel" aria-pressed="false" aria-controls="list">Gospel</button><button class="category-button" type="button" data-category="japanese" aria-pressed="false" aria-controls="list">Japonês</button></div></section><section id="catalogView" hidden><div class="search"><header class="catalog-brand-header" aria-label="Fato’s House — Karaokê da Família"><strong>Fato’s House</strong><span>Karaokê da Família</span></header><div class="catalog-navigation"><button id="backCategories" class="back-categories" type="button" aria-label="Voltar às categorias">← Voltar</button><button type="button" id="voiceSearch" aria-label="Aperte para falar o nome da música ou do cantor" aria-pressed="false"><span>🎙️ Aperte
 para falar</span></button><h1 id="categoryTitle" tabindex="-1"></h1></div><label class="search-label" for="q">🔎 Digite a música ou o nome do cantor</label><div class="voice-search-row"><input id="q" type="search" placeholder="Música, cantor ou código" aria-label="Pesquisar música, cantor ou código" autocomplete="off"><button type="button" id="clearSearch" aria-label="Limpar pesquisa e mostrar todas as músicas do estilo atual">Limpar</button></div><div id="voiceStatus" role="status" aria-live="polite"></div><div class="meta" id="meta" aria-live="polite"></div></div><div id="songResults"><div id="list"></div><button id="loadMore" class="sing" type="button" aria-controls="list" hidden>Carregar mais músicas</button></div><div class="footer">11.999 músicas disponíveis</div></section></main><dialog id="helpDialog" aria-labelledby="helpTitle">
   <header class="help-brand" aria-label="Fato’s House — Karaokê da Família"><strong>Fato’s House</strong><span>Karaokê da Família</span></header>
