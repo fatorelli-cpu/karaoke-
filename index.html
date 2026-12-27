@@ -1898,11 +1898,11 @@ html body.home-mode #categoryHome .home-intro .catalog-title{
   font-size:clamp(25px,7.3vw,36px)!important;line-height:1.18!important;
   padding:12px 8px!important;margin:7px auto 5px!important;
 }
-html body.home-mode #categoryHome > .choose-category{
+html body.home-mode #categoryHome #categoryFilters > .choose-category{
   flex:0 0 auto!important;
   color:#F0CD7B!important;font-weight:800!important;
   font-size:clamp(19px,5.5vw,24px)!important;line-height:1.2!important;
-  text-align:center!important;margin:0 auto 6px!important;
+  text-align:center!important;margin:0 auto!important;grid-column:1/-1!important;
   width:min(100%,400px)!important;
 }
 @media(max-height:560px){
@@ -2495,12 +2495,12 @@ html body.request-open{background:#373634!important}
 html body:has(> #requestDialog[open]) > main.wrap{visibility:hidden!important}
 html body:has(> #requestDialog[open]){background:#373634!important}
 #requestDialog::backdrop{background:#373634!important;opacity:1!important}
-</style></head><body><main class="wrap"><section id="categoryHome" aria-label="Escolha a categoria de músicas"><div class="home-intro"><h1>Fato’s House</h1><p class="friendship">Karaokê da Família</p></div><button type="button" id="openHelp" aria-haspopup="dialog" aria-controls="helpDialog">❔ Como usar o karaokê</button><a class="queue-return" href="https://fila-karaoke-fatorelli.edson-fatorelli.chatgpt.site">← Voltar à fila de pedidos</a><p class="choose-category">ESCOLHA O QUE DESEJA CANTAR</p><div id="categoryFilters" class="category-filters" role="group" aria-label="Filtrar músicas por categoria"><button class="category-button" id="voiceHome" type="button" aria-label="Escolher o que deseja cantar por voz">🎤 Escolher por voz</button><button class="category-button" type="button" data-category="all" aria-pressed="false" aria-controls="list">Todas as músicas</button><button class="category-button" type="button" data-category="national" aria-pressed="false" aria-controls="list">Brasileiras</button><button class="category-button" type="button" data-category="english" aria-pressed="false" aria-controls="list">Inglês</button><button class="category-button" type="button" data-category="gospel" aria-pressed="false" aria-controls="list">Gospel</button><button class="category-button" type="button" data-category="japanese" aria-pressed="false" aria-controls="list">Japonês</button></div></section><section id="catalogView" hidden><div class="search"><header class="catalog-brand-header" aria-label="Fato’s House — Karaokê da Família"><strong>Fato’s House</strong><span>Karaokê da Família</span></header><div class="catalog-navigation"><button id="backCategories" class="back-categories" type="button" aria-label="Voltar às categorias">← Voltar</button><button type="button" id="voiceSearch" aria-label="Aperte para falar o nome da música ou do cantor" aria-pressed="false"><span>🎙️ Aperte
+</style></head><body><main class="wrap"><section id="categoryHome" aria-label="Escolha a categoria de músicas"><div class="home-intro"><h1>Fato’s House</h1><p class="friendship">Karaokê da Família</p></div><button type="button" id="openHelp" aria-haspopup="dialog" aria-controls="helpDialog">❔ Como usar o karaokê</button><a class="queue-return" href="https://fila-karaoke-fatorelli.edson-fatorelli.chatgpt.site">← Voltar à fila de pedidos</a><div id="categoryFilters" class="category-filters" role="group" aria-label="Filtrar músicas por categoria"><button class="category-button" id="voiceHome" type="button" aria-label="Escolher o que deseja cantar por voz">🎤 Escolher por voz</button><p class="choose-category">ESCOLHA A CATEGORIA MUSICAL</p><button class="category-button" type="button" data-category="all" aria-pressed="false" aria-controls="list">Todas as músicas</button><button class="category-button" type="button" data-category="national" aria-pressed="false" aria-controls="list">Nacional</button><button class="category-button" type="button" data-category="english" aria-pressed="false" aria-controls="list">Inglês</button><button class="category-button" type="button" data-category="gospel" aria-pressed="false" aria-controls="list">Gospel</button><button class="category-button" type="button" data-category="japanese" aria-pressed="false" aria-controls="list">Japonês</button></div></section><section id="catalogView" hidden><div class="search"><header class="catalog-brand-header" aria-label="Fato’s House — Karaokê da Família"><strong>Fato’s House</strong><span>Karaokê da Família</span></header><div class="catalog-navigation"><button id="backCategories" class="back-categories" type="button" aria-label="Voltar às categorias">← Voltar</button><button type="button" id="voiceSearch" aria-label="Aperte para falar o nome da música ou do cantor" aria-pressed="false"><span>🎙️ Aperte
 para falar</span></button><h1 id="categoryTitle" tabindex="-1"></h1></div><label class="search-label" for="q">🔎 Digite a música ou o nome do cantor</label><div class="voice-search-row"><input id="q" type="search" placeholder="Música, cantor ou código" aria-label="Pesquisar música, cantor ou código" autocomplete="off"><button type="button" id="clearSearch" aria-label="Limpar pesquisa e mostrar todas as músicas do estilo atual">Limpar</button></div><div id="voiceStatus" role="status" aria-live="polite"></div><div class="meta" id="meta" aria-live="polite"></div></div><div id="songResults"><div id="list"></div><button id="loadMore" class="sing" type="button" aria-controls="list" hidden>Carregar mais músicas</button></div><div class="footer">11.999 músicas disponíveis</div></section></main><dialog id="helpDialog" aria-labelledby="helpTitle">
   <header class="help-brand" aria-label="Fato’s House — Karaokê da Família"><strong>Fato’s House</strong><span>Karaokê da Família</span></header>
   <h2 id="helpTitle" tabindex="-1">🎤 Como usar o karaokê</h2>
   <ol class="help-steps">
-    <li><strong>Escolha o estilo musical</strong><p>Brasileiras, Inglês, Gospel, Japonês ou Todas as músicas.</p></li>
+    <li><strong>Escolha a categoria musical</strong><p>Nacional, Inglês, Gospel, Japonês ou Todas as músicas.</p></li>
     <li><strong>Encontre sua música</strong><p>Digite o nome da música, do cantor ou o código. Se preferir, aperte o botão verde <b>Aperte para falar</b> e diga o nome da música ou do cantor. Para voltar a todas as músicas desse estilo, aperte <b>Limpar</b> ao lado da pesquisa.</p></li>
     <li><strong>Escolha a música</strong><p>Ao encontrar a música desejada, aperte o botão vermelho <b>Quero cantar</b>.</p></li>
     <li><strong>Informe quem vai cantar</strong><p>Digite o nome da pessoa ou aperte o botão vermelho <b>Aperte e fale o nome de quem vai cantar</b> e diga o nome.</p></li>
@@ -2518,7 +2518,7 @@ let activeCategory='all';
 const categoryFilters=document.getElementById('categoryFilters');
 
 const categoryHome=document.getElementById('categoryHome'),catalogView=document.getElementById('catalogView'),categoryTitle=document.getElementById('categoryTitle');
-const categoryLabels={all:'Todas as músicas',national:'Brasileiras',english:'Inglês',gospel:'Gospel',japanese:'Japonês'};
+const categoryLabels={all:'Todas as músicas',national:'Nacional',english:'Inglês',gospel:'Gospel',japanese:'Japonês'};
 function updateCategoryView(){
  const key=window.location.hash.replace('#categoria=',''),selected=Object.prototype.hasOwnProperty.call(categoryLabels,key);
  categoryHome.hidden=selected;catalogView.hidden=!selected;document.body.classList.toggle('home-mode',!selected);
@@ -2637,7 +2637,7 @@ button.addEventListener('click',function(){
   if(running){recognition.stop();return;}
   try{
    recognition=new Speech();recognition.lang='pt-BR';recognition.continuous=false;recognition.interimResults=false;hasResult=false;hasError=false;
-   recognition.onstart=function(){running=true;button.textContent='🎤 Ouvindo…';button.setAttribute('aria-pressed','true');instruction.textContent='Diga: Todas as músicas, Brasileiras, Inglês, Gospel ou Japonês.';};
+   recognition.onstart=function(){running=true;button.textContent='🎤 Ouvindo…';button.setAttribute('aria-pressed','true');instruction.textContent='Diga: Todas as músicas, Nacional, Inglês, Gospel ou Japonês.';};
    recognition.onresult=function(event){
     const text=event.results[0][0].transcript.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     let category=null;
@@ -2648,7 +2648,7 @@ button.addEventListener('click',function(){
     else if(/\b(japones|japonesa|japonesas|japoneses)\b/.test(text))category='japanese';
     hasResult=true;
     if(category){instruction.textContent='Opção selecionada.';window.location.hash='categoria='+category;}
-    else instruction.textContent='Não identifiquei a opção. Diga Todas as músicas, Brasileiras, Inglês, Gospel ou Japonês.';
+    else instruction.textContent='Não identifiquei a opção. Diga Todas as músicas, Nacional, Inglês, Gospel ou Japonês.';
    };
    recognition.onerror=function(event){hasError=true;instruction.textContent=event.error==='not-allowed'?'Permita o microfone no navegador ou escolha uma das opções pelos botões.':event.error==='network'?'Verifique a internet ou escolha uma das opções pelos botões.':'Não consegui ouvir. Tente novamente ou escolha uma das opções pelos botões.';};
    recognition.onend=function(){running=false;button.textContent='🎤 Escolher por voz';button.setAttribute('aria-pressed','false');if(!hasResult&&!hasError)instruction.textContent='Toque no microfone e diga o que deseja cantar.';};
